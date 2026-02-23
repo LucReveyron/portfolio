@@ -442,7 +442,8 @@ body:not(.user-is-tabbing) a:focus {
 
 .work__box {
     display: flex;
-    align-items: center;
+    align-items: flex-start; /* aligns text to top of image */
+    gap: 2rem;               /* optional spacing between text and image */
 }
 
 @media(max-width: 900px) {
@@ -496,7 +497,26 @@ body:not(.user-is-tabbing) a:focus {
     .work__image-box {
         flex: 1;
         margin: 0 0 0 10rem;
+        /* remove fixed width/height */
+        width: auto;
+        height: auto;
+        overflow: visible; /* allow buttons to show */
+        position: relative; /* for absolute positioning if needed */
     }
+
+    .work__image {
+        width: 50%;
+        height: auto;      /* keep responsive */
+        object-fit: contain;
+    }
+}
+
+.gallery-controls {
+    position: absolute;  /* overlay on image */
+    bottom: 1rem;
+    left: 25%;
+    transform: translateX(-50%);
+    margin-top: 0;
 }
 
 @media(max-width: 900px) {
@@ -610,4 +630,46 @@ body:not(.user-is-tabbing) a:focus {
     .footer {
         padding: var(--gutter-medium) 0;
     } 
+}
+
+/* --------------------------------------- */
+/* ----- Work Gallery ----- */
+/* --------------------------------------- */
+
+.work__gallery {
+    position: relative;
+    width: 50%;
+    height: auto;
+}
+
+.work__gallery img {
+    display: none;      /* hide all images by default */
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+}
+
+.work__gallery img.active {
+    display: block;     /* show only the active image */
+}
+
+.gallery-controls {
+    margin-top: 1rem;
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.gallery-controls button {
+    padding: 0.5rem 1rem;
+    background-color: var(--pink);
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 4px;
+    font-size: 1.6rem;
+}
+
+.gallery-controls button:hover {
+    background-color: #ff5578;
 }
