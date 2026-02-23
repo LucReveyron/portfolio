@@ -442,7 +442,7 @@ body:not(.user-is-tabbing) a:focus {
 
 .work__box {
     display: flex;
-    align-items: flex-start; /* aligns text to top of image */
+    align-items: center; /* aligns text to top of image */
     gap: 2rem;               /* optional spacing between text and image */
 }
 
